@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donex.lk - Trusted Online Store</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;background:#fff}
+:root{--pink:#ed0b78;--light:#fff0f7;--border:#eee}
+.top{background:#090909;color:#fff;padding:10px 5%;display:flex;justify-content:space-between;font-size:13px}
+.top b{color:#ff2b91}.header{padding:18px 5%;display:flex;align-items:center;gap:25px;border-bottom:1px solid #eee}
+.logo{font-size:35px;font-weight:800;color:var(--pink)}.logo span{color:#111}
+.search{flex:1;display:flex;border:1px solid #ddd;border-radius:8px;overflow:hidden;height:44px}.search input{flex:1;border:0;padding:0 16px;outline:0}.search button{width:55px;border:0;background:var(--pink);color:#fff;font-size:18px}
+.actions{display:flex;gap:20px;font-size:14px;white-space:nowrap}.nav{padding:12px 5%;display:flex;gap:28px;border-bottom:1px solid #eee;font-size:14px}.nav a{color:#222;text-decoration:none}.nav a:hover{color:var(--pink)}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:18px;max-width:1400px;margin:18px auto;padding:0 20px}
+.categories{border:1px solid #eee;border-radius:8px;overflow:hidden}.cat-title{background:#080808;color:#fff;padding:15px;font-weight:bold}.categories a{display:block;padding:12px 15px;text-decoration:none;color:#333;font-size:14px;border-bottom:1px solid #f3f3f3}.categories a:hover{background:var(--light);color:var(--pink)}
+.hero{min-height:300px;border-radius:12px;background:linear-gradient(120deg,#13030c,#2a061a 55%,#080808);color:#fff;display:flex;align-items:center;padding:40px 7%;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:380px;height:380px;border:2px solid #ff1789;border-radius:50%;right:-50px;top:-70px;box-shadow:0 0 50px #ff178955}.hero h1{font-size:48px;margin:0 0 8px;color:var(--pink)}.hero h2{font-size:30px;margin:0 0 12px}.hero p{font-size:17px}.btn{background:var(--pink);border:0;color:#fff;padding:12px 24px;border-radius:7px;font-weight:bold;cursor:pointer}
+.features{max-width:1400px;margin:18px auto;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.feature{border:1px solid #eee;padding:18px;text-align:center;border-radius:8px}.feature b{display:block;margin-bottom:5px}
+.section{max-width:1400px;margin:30px auto;padding:0 20px}.section-head{display:flex;justify-content:space-between;align-items:center}.section h2{font-size:22px}.view{color:var(--pink);font-size:14px}
+.products{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}.product{border:1px solid #eee;border-radius:9px;padding:12px;position:relative;background:#fff}.product img{width:100%;height:170px;object-fit:contain;border-radius:6px;background:#fafafa}.badge{position:absolute;left:10px;top:10px;background:var(--pink);color:#fff;padding:5px 8px;border-radius:4px;font-size:11px}.product h3{font-size:14px;margin:10px 0 5px}.stars{color:#f59b00;font-size:12px}.price{color:var(--pink);font-weight:bold;font-size:17px;margin:7px 0}.old{text-decoration:line-through;color:#999;font-size:12px;margin-left:5px}.cart{width:100%;background:var(--pink);color:#fff;border:0;border-radius:6px;padding:9px;cursor:pointer}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.catbox{background:#fafafa;border-radius:9px;padding:20px;text-align:center;font-size:14px}.catbox .icon{font-size:38px;margin-bottom:8px}
+footer{margin-top:40px;background:#10080e;color:#fff;padding:35px 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:25px}footer h3{color:#ff2b91}footer p{font-size:13px;color:#ddd;line-height:1.7}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.categories{display:none}.products{grid-template-columns:repeat(3,1fr)}.cats{grid-template-columns:repeat(3,1fr)}.features{grid-template-columns:repeat(2,1fr)}.actions{display:none}}
+@media(max-width:600px){.top{font-size:10px}.header{padding:12px;gap:10px}.logo{font-size:25px}.nav{overflow:auto;padding:10px 12px;gap:18px}.layout,.section,.features{padding:0 10px}.hero{min-height:260px;padding:25px}.hero h1{font-size:34px}.hero h2{font-size:23px}.products{grid-template-columns:repeat(2,1fr);gap:9px}.product{padding:8px}.product img{height:130px}.cats{grid-template-columns:repeat(3,1fr);gap:8px}.catbox{padding:12px 5px;font-size:11px}.catbox .icon{font-size:27px}footer{grid-template-columns:1fr 1fr;padding:25px 15px}}
+
+.product{cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}.modal-box{background:#fff;border-radius:14px;max-width:850px;width:100%;padding:25px;position:relative;max-height:90vh;overflow:auto}
+.close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:28px;cursor:pointer}.detail{display:grid;grid-template-columns:1fr 1fr;gap:25px}.detail-img{min-height:300px;background:#fafafa;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:110px}.detail h2{font-size:28px;margin-top:10px}.detail-price{font-size:25px;color:var(--pink);font-weight:bold;margin:15px 0}.qty{display:flex;gap:10px;align-items:center;margin:15px 0}.qty button{width:35px;height:35px;border:1px solid #ddd;background:#fff;border-radius:5px}.cart-list{margin:15px 0}.cart-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee}.checkout-form{display:grid;gap:10px}.checkout-form input,.checkout-form textarea,.checkout-form select{padding:12px;border:1px solid #ddd;border-radius:7px;width:100%}
+@media(max-width:600px){.detail{grid-template-columns:1fr}.detail-img{min-height:200px;font-size:80px}}
+</style>
+</head>
+<body>
+<div class="top"><span>🔥 <b>Mega Sale is Live!</b> &nbsp; Up to 50% OFF</span><span>🚚 Free Delivery Islandwide &nbsp; | &nbsp; 📞 070 123 4567</span></div>
+<header class="header">
+  <div class="logo">Donex<span>.lk</span></div>
+  <div class="search"><input id="search" placeholder="Search for products, brands and more..."><button onclick="searchProducts()">🔍</button></div>
+  <div class="actions"><span>👤 Login / Register</span><span>♡ Wishlist</span><span>🛒 Cart (<b id="cartCount">0</b>)</span></div>
+</header>
+<nav class="nav"><a href="#">Home</a><a href="#">⚡ Flash Deals</a><a href="#">Best Sellers</a><a href="#">New Arrivals</a><a href="#">Brands</a><a href="#">Vouchers</a></nav>
+
+<div class="layout">
+<aside class="categories"><div class="cat-title">☰ &nbsp; All Categories</div>
+<a href="#">📱 Electronics</a><a href="#">📱 Mobile & Tablets</a><a href="#">👕 Fashion</a><a href="#">💄 Beauty & Health</a><a href="#">🏠 Home & Living</a><a href="#">🛒 Grocery</a><a href="#">⚽ Sports & Outdoors</a><a href="#">🧸 Baby & Kids</a><a href="#">🚗 Automotive</a><a href="#">🏷️ Deals of the Day</a></aside>
+<main>
+<section class="hero"><div><h1>DONEX</h1><h2>MEGA DEALS</h2><p>Best Products • Best Prices<br><b style="color:#ff2b91">Up to 50% OFF</b></p><button class="btn">Shop Now →</button></div></section>
+</main></div>
+
+<div class="features"><div class="feature">🚚<b>Free Delivery</b>Islandwide</div><div class="feature">🛡️<b>100% Secure</b>Payments</div><div class="feature">↩️<b>Easy Returns</b>14 Days</div><div class="feature">🎧<b>Customer Support</b>24/7 Support</div></div>
+
+<section class="section"><div class="section-head"><h2>⚡ FLASH DEALS</h2><span class="view">View All →</span></div><div class="products" id="products"></div></section>
+<section class="section"><div class="section-head"><h2>SHOP BY CATEGORY</h2><span class="view">View All →</span></div><div class="cats">
+<div class="catbox"><div class="icon">🎧</div>Electronics</div><div class="catbox"><div class="icon">📱</div>Mobile & Tablets</div><div class="catbox"><div class="icon">👕</div>Fashion</div><div class="catbox"><div class="icon">💄</div>Beauty & Health</div><div class="catbox"><div class="icon">🛋️</div>Home & Living</div><div class="catbox"><div class="icon">🛒</div>Grocery</div>
+</div></section>
+
+<section class="section"><div class="section-head"><h2>⭐ BEST SELLERS</h2><span class="view">View All →</span></div><div class="products" id="best"></div></section>
+
+
+<div class="modal" id="productModal"><div class="modal-box"><button class="close" onclick="closeModal('productModal')">×</button><div id="detailContent"></div></div></div>
+<div class="modal" id="cartModal"><div class="modal-box"><button class="close" onclick="closeModal('cartModal')">×</button><h2>🛒 Your Cart</h2><div id="cartList" class="cart-list"></div><h3>Checkout</h3><div class="checkout-form"><input id="cname" placeholder="Full Name"><input id="cphone" placeholder="Phone Number"><textarea id="caddress" rows="3" placeholder="Delivery Address"></textarea><select id="payment"><option>Cash on Delivery</option><option>Bank Transfer</option></select><button class="btn" onclick="submitOrder()">Place Order via WhatsApp</button></div></div></div>
+<footer><div><h3>Donex.lk</h3><p>Your Trusted Online Store in Sri Lanka.</p></div><div><h3>Customer Care</h3><p>Help Center<br>Track Order<br>Returns & Refunds</p></div><div><h3>Quick Links</h3><p>About Us<br>Contact Us<br>Privacy Policy</p></div><div><h3>Follow Us</h3><p>Facebook • TikTok • Instagram<br>📞 070 123 4567</p></div></footer>
+
+<script>
+let detailQty=1;
+const products=[
+["Smart Watch","Rs. 4,990","Rs. 7,590","⌚"],["Wireless Earbuds","Rs. 3,490","Rs. 4,990","🎧"],["Power Bank 20000mAh","Rs. 5,590","Rs. 7,990","🔋"],["Men's Perfume 100ml","Rs. 9,990","Rs. 13,990","🧴"],["Bluetooth Headphones","Rs. 6,990","Rs. 9,990","🎧"]
+];
+const best=[
+["Smart Phone","Rs. 45,990","","📱"],["G-Shock Style Watch","Rs. 24,990","","⌚"],["Women Handbag","Rs. 3,590","","👜"],["Sports Shoes","Rs. 18,990","","👟"],["Body Mist","Rs. 2,490","","🧴"]
+];
+let count=0;
+let cart=[];
+function cards(arr,id){
+ document.getElementById(id).innerHTML=arr.map((p,i)=>`<div class="product" onclick="openProduct('${p[0]}','${p[1]}','${p[2]}','${p[3]}')"><span class="badge">-${20+i*3}%</span><img src="https://placehold.co/400x300/fafafa/222?text=${encodeURIComponent(p[3])}" alt="${p[0]}"><h3>${p[0]}</h3><div class="stars">★★★★★</div><div class="price">${p[1]} ${p[2]?`<span class="old">${p[2]}</span>`:""}</div><button class="cart" onclick="event.stopPropagation();addCart('${p[0]}','${p[1]}','${p[3]}')">🛒 Add to Cart</button></div>`).join("");
+}
+function addCart(name,price,icon){
+ let item=cart.find(x=>x.name===name);
+ if(item)item.qty++; else cart.push({name,price,icon,qty:1});
+ updateCart(); openCart();
+}
+function updateCart(){
+ count=cart.reduce((a,x)=>a+x.qty,0);
+ document.getElementById("cartCount").textContent=count;
+ document.getElementById("cartList").innerHTML=cart.length?cart.map((x,i)=>`<div class="cart-item"><span>${x.icon} <b>${x.name}</b><br><small>${x.price} × ${x.qty}</small></span><button onclick="removeCart(${i})">Remove</button></div>`).join(""):"Your cart is empty.";
+}
+function removeCart(i){cart.splice(i,1);updateCart();}
+function openCart(){document.getElementById("cartModal").classList.add("show");}
+function closeModal(id){document.getElementById(id).classList.remove("show");}
+function openProduct(name,price,old,icon){
+ document.getElementById("detailContent").innerHTML=`<div class="detail"><div class="detail-img">${icon}</div><div><div class="stars">★★★★★</div><h2>${name}</h2><p>High quality product available at Donex.lk. Islandwide delivery available.</p><div class="detail-price">${price} ${old?`<span class="old">${old}</span>`:""}</div><div class="qty">Quantity: <button onclick="detailQty=Math.max(1,detailQty-1);document.getElementById('dq').textContent=detailQty">−</button><b id="dq">1</b><button onclick="detailQty++;document.getElementById('dq').textContent=detailQty">+</button></div><button class="btn" onclick="for(let i=0;i<detailQty;i++) addCart('${name}','${price}','${icon}');closeModal('productModal')">Add to Cart</button></div></div>`;
+ detailQty=1;document.getElementById("productModal").classList.add("show");
+}
+function searchProducts(){let q=document.getElementById("search").value.trim().toLowerCase(); if(!q){cards(products,"products");return;} let all=[...products,...best].filter(x=>x[0].toLowerCase().includes(q));cards(all.length?all:products,"products");document.getElementById("products").scrollIntoView({behavior:"smooth"});}
+function submitOrder(){
+ if(!cart.length){alert("Your cart is empty.");return;}
+ let name=document.getElementById("cname").value.trim(), phone=document.getElementById("cphone").value.trim(), address=document.getElementById("caddress").value.trim();
+ if(!name||!phone||!address){alert("Please fill Name, Phone and Address.");return;}
+ let msg="Donex.lk Order%0A%0A"+cart.map(x=>x.name+" x"+x.qty+" - "+x.price).join("%0A")+"%0A%0AName: "+encodeURIComponent(name)+"%0APhone: "+encodeURIComponent(phone)+"%0AAddress: "+encodeURIComponent(address);
+ window.open("https://wa.me/94701234567?text="+msg,"_blank");
+}
+cards(products,"products");cards(best,"best");updateCart();
+</script>
+</body>
+</html>
